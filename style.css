@@ -1,96 +1,167 @@
-/* CSS SEPARADO (style.css) */
-body{
-font-family: system-ui, -apple-system, sans-serif;
-background: linear-gradient(180deg,var(--spider-blue),#000);
-margin: 0;
-padding: 2rem;
-color: var(--text-light);
+/* Importando fontes estilo Quadrinhos e Moderna */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;700&display=swap');
+
+:root {
+  /* Cores Oficiais do Aranha */
+  --spidey-red: #E62429;
+  --spidey-blue: #0A5398;
+  --spidey-dark: #151515;
+  --venom-black: #000000;
+  --miles-electric: #ffe81f; /* Amarelo/Raio Miles Morales */
+  
+  --text-light: #f0f0f0;
+  --card-bg: rgba(20, 20, 20, 0.85);
+  --radius: 12px;
+  --gap: 2rem;
 }
 
-
-h1{ margin: 0 0 1rem 0; font-size: 2rem; text-align:center; color:#0000009a; }
-
-
-.grid{
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: var(--gap);
-align-items: start;
+body {
+  font-family: 'Rajdhani', sans-serif; /* Fonte futurista/tech */
+  /* Gradiente do uniforme clássico */
+  background: linear-gradient(135deg, var(--spidey-blue) 0%, var(--venom-black) 100%);
+  background-attachment: fixed;
+  margin: 0;
+  padding: 2rem;
+  color: var(--text-light);
+  min-height: 100vh;
 }
 
-
-.card{
-background: var(--card-bg);
-border: 1px solid #ffffff30;
-border-radius: var(--radius);
-padding: 0.6rem;
-box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-transition: transform .18s ease, box-shadow .18s ease;
-display: flex;
-flex-direction: column;
-gap: .6rem;
-backdrop-filter: blur(6px);
-}
-.card:hover{
-transform: translateY(-6px);
-box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+/* Fundo de Teia sobreposto */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* Usei uma textura de teia/hexagonal melhor */
+  background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); 
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
 }
 
-
-.video-wrap{
-position: relative;
-width: 100%;
-padding-top: 56.25%;
-border-radius: calc(var(--radius) - 4px);
-overflow: hidden;
-background: #000;
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 10px;
 }
-.video-wrap iframe{
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-border: 0;
+::-webkit-scrollbar-track {
+  background: var(--venom-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--spidey-red);
+  border-radius: 5px;
 }
 
-
-.meta{
-display:flex;
-justify-content: space-between;
-align-items: center;
-gap: .5rem;
-font-size: 1rem;
-color: #fff;
-}
-.title{ 
-    font-weight: 700; 
-    color: #000;
-}
-
-
-.desc{
-font-size: .9rem;
-color: #e42424;
-line-height: 1.3;
+/* Títulos */
+h1 { 
+  margin: 0 0 2rem 0; 
+  font-family: 'Bangers', cursive; /* Fonte de HQ */
+  font-size: 4rem; 
+  text-align: center; 
+  color: var(--spidey-red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* Sombra estilo quadrinhos */
+  text-shadow: 
+    3px 3px 0px #fff, 
+    5px 5px 0px var(--venom-black);
 }
 
-
-.badge{
-background: var(--spider-red);
-padding: .25rem .5rem;
-border-radius: 999px;
-font-size: 0.85rem;
-font-weight: 700;
-color: #fff;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--gap);
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
+/* Estilo dos Cards */
+.card {
+  background: var(--card-bg);
+  /* Borda dupla: Vermelha em cima, Azul embaixo */
+  border-top: 4px solid var(--spidey-red);
+  border-bottom: 4px solid var(--spidey-blue);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito elástico */
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
 
-body::before{
-content: "";
-position: fixed;
-inset: 0;
-background: url('https://i.imgur.com/5pQdF7y.png');
-background-size: cover;
-opacity: 0.12;
-pointer-events: none;
+/* Efeito Hover "Sentido Aranha" */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 20px rgba(230, 36, 41, 0.6); /* Brilho vermelho */
+  border-color: var(--spidey-red);
+}
+
+/* Área do Vídeo */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid #000;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Metadados */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.title { 
+  font-weight: 700; 
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.desc {
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.4;
+  margin: 0;
+  border-left: 3px solid var(--spidey-blue); /* Detalhe azul na descrição */
+  padding-left: 8px;
+}
+
+/* Badge / Etiqueta */
+.badge {
+  background: linear-gradient(45deg, var(--spidey-red), #b91c1c);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px; /* Mais quadrado, mais tech */
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+
+/* Variação para badge do Miles Morales (opcional, estilo elétrico) */
+.card:nth-child(even) .badge {
+    background: linear-gradient(45deg, var(--spidey-blue), #002d5c);
 }
